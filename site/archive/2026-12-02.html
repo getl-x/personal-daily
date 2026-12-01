@@ -1,0 +1,2204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" content="#090d18">
+
+    <title>今日知览 · 2026-12-02</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("personalDailyTheme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {}
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f3f6fc;
+            --page-deep: #e9eef8;
+            --surface: rgba(255, 255, 255, 0.84);
+            --surface-solid: #ffffff;
+            --surface-soft: rgba(248, 250, 255, 0.82);
+            --text: #162033;
+            --text-soft: #344054;
+            --muted: #6b7587;
+            --border: rgba(37, 56, 88, 0.12);
+            --border-strong: rgba(37, 56, 88, 0.20);
+            --accent: #4f46e5;
+            --accent-two: #0ea5e9;
+            --glow: rgba(79, 70, 229, 0.20);
+            --shadow: 0 20px 60px rgba(37, 55, 88, 0.10);
+            --shadow-card: 0 12px 34px rgba(37, 55, 88, 0.08);
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --page: #070b13;
+            --page-deep: #0b1020;
+            --surface: rgba(17, 24, 39, 0.78);
+            --surface-solid: #111827;
+            --surface-soft: rgba(15, 23, 42, 0.76);
+            --text: #f2f6ff;
+            --text-soft: #d2d9e6;
+            --muted: #929eb2;
+            --border: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(148, 163, 184, 0.26);
+            --accent: #818cf8;
+            --accent-two: #38bdf8;
+            --glow: rgba(99, 102, 241, 0.24);
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
+            --shadow-card: 0 16px 42px rgba(0, 0, 0, 0.22);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --page: #070b13;
+                --page-deep: #0b1020;
+                --surface: rgba(17, 24, 39, 0.78);
+                --surface-solid: #111827;
+                --surface-soft: rgba(15, 23, 42, 0.76);
+                --text: #f2f6ff;
+                --text-soft: #d2d9e6;
+                --muted: #929eb2;
+                --border: rgba(148, 163, 184, 0.16);
+                --border-strong: rgba(148, 163, 184, 0.26);
+                --accent: #818cf8;
+                --accent-two: #38bdf8;
+                --glow: rgba(99, 102, 241, 0.24);
+                --shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
+                --shadow-card: 0 16px 42px rgba(0, 0, 0, 0.22);
+            }
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(56, 189, 248, 0.12), transparent 29rem),
+                radial-gradient(circle at 92% 10%, var(--glow), transparent 34rem),
+                linear-gradient(155deg, var(--page), var(--page-deep));
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.66;
+        }
+
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(125, 141, 168, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(125, 141, 168, 0.055) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+            content: "";
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, select { font: inherit; }
+        svg {
+            width: 1.1em;
+            height: 1.1em;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 100;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: var(--surface-solid);
+            color: var(--text);
+            transform: translateY(-150%);
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+
+        main {
+            width: min(1160px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 80px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 26px 30px 32px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background:
+                linear-gradient(135deg, rgba(99, 102, 241, 0.11), transparent 48%),
+                var(--surface);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(22px);
+        }
+
+        .hero::after {
+            position: absolute;
+            top: -90px;
+            right: -70px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 68%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .site-nav,
+        .hero-content { position: relative; z-index: 1; }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding-bottom: 27px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 760;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #0ea5e9);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+        }
+
+        .brand-mark svg { width: 21px; height: 21px; }
+
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+        .nav-link,
+        .theme-toggle {
+            display: inline-flex;
+            min-height: 38px;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            color: var(--muted);
+            background: transparent;
+            cursor: pointer;
+            transition: 160ms ease;
+        }
+
+        .nav-link:hover,
+        .theme-toggle:hover {
+            border-color: var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .theme-toggle { width: 40px; padding: 0; }
+        .theme-toggle span { font-size: 18px; line-height: 1; }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.65fr);
+            align-items: end;
+            gap: 42px;
+            padding-top: 38px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: var(--accent-two);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.13);
+        }
+
+        h1 {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(38px, 6vw, 70px);
+            font-weight: 850;
+            letter-spacing: -0.065em;
+            line-height: 1.02;
+        }
+
+        h1 span {
+            background: linear-gradient(110deg, var(--text) 8%, var(--accent) 58%, var(--accent-two));
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            max-width: 670px;
+            margin: 18px 0 0;
+            color: var(--text-soft);
+            font-size: clamp(16px, 2vw, 19px);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .stat {
+            min-width: 0;
+            padding: 18px 14px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: var(--surface-soft);
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--text);
+            font-size: clamp(22px, 3vw, 31px);
+            line-height: 1;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .filter-panel {
+            --active-color: #059669;
+            position: sticky;
+            top: 12px;
+            z-index: 20;
+            display: grid;
+            grid-template-columns: minmax(190px, 0.9fr) minmax(280px, 1.15fr) auto;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            padding: 17px 20px;
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(22px);
+        }
+
+        .filter-title {
+            display: block;
+            font-size: 16px;
+            font-weight: 780;
+            letter-spacing: -0.02em;
+        }
+
+        .filter-hint { display: block; color: var(--muted); font-size: 12px; }
+
+        .select-control { display: block; min-width: 0; }
+        .select-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+        .select-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .select-box > svg:first-child {
+            position: absolute;
+            left: 15px;
+            z-index: 1;
+            color: var(--active-color);
+            pointer-events: none;
+        }
+
+        .select-box select {
+            width: 100%;
+            min-height: 48px;
+            appearance: none;
+            padding: 10px 46px 10px 45px;
+            border: 1px solid color-mix(in srgb, var(--active-color) 42%, var(--border));
+            border-radius: 14px;
+            outline: none;
+            background: color-mix(in srgb, var(--active-color) 7%, var(--surface-solid));
+            color: var(--text);
+            font-weight: 720;
+            cursor: pointer;
+            transition: 160ms ease;
+        }
+
+        .select-box select:focus {
+            border-color: var(--active-color);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--active-color) 15%, transparent);
+        }
+
+        .select-chevron {
+            position: absolute;
+            right: 14px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .current-view {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .current-view-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--active-color);
+            box-shadow: 0 0 0 5px color-mix(in srgb, var(--active-color) 13%, transparent);
+        }
+
+        .current-view strong { color: var(--text); font-size: 14px; }
+        .errors { margin-top: 20px; }
+
+        .errors,
+        .empty,
+        .noscript-message {
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        .errors summary { cursor: pointer; font-weight: 720; }
+        .errors li { margin: 6px 0; overflow-wrap: anywhere; }
+
+        .content-section {
+            margin-top: 34px;
+            scroll-margin-top: 104px;
+        }
+
+        .content-section[hidden] { display: none !important; }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 17px;
+        }
+
+        .section-kicker {
+            color: var(--category-color);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        .section-heading h2 {
+            margin: 3px 0 0;
+            font-size: clamp(25px, 3vw, 34px);
+            letter-spacing: -0.04em;
+        }
+
+        .section-count { color: var(--muted); font-size: 13px; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            min-width: 0;
+            min-height: 252px;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 21px 22px 18px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background:
+                linear-gradient(145deg, color-mix(in srgb, var(--category-color) 5%, transparent), transparent 42%),
+                var(--surface);
+            box-shadow: var(--shadow-card);
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .card:hover {
+            border-color: color-mix(in srgb, var(--category-color) 38%, var(--border));
+            box-shadow: 0 20px 46px color-mix(in srgb, var(--category-color) 11%, transparent);
+            transform: translateY(-3px);
+        }
+
+        .card-accent {
+            position: absolute;
+            top: 0;
+            right: 22px;
+            left: 22px;
+            height: 2px;
+            border-radius: 0 0 99px 99px;
+            background: linear-gradient(90deg, transparent, var(--category-color), transparent);
+            opacity: 0.75;
+        }
+
+        .card-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .source-badge {
+            max-width: 68%;
+            overflow: hidden;
+            padding: 5px 9px;
+            border: 1px solid color-mix(in srgb, var(--category-color) 24%, var(--border));
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--category-color) 8%, var(--surface-solid));
+            color: var(--category-color);
+            font-size: 11px;
+            font-weight: 780;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card time {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: clamp(17px, 2vw, 20px);
+            letter-spacing: -0.02em;
+            line-height: 1.42;
+        }
+
+        .card h3 a {
+            color: var(--text);
+            transition: color 150ms ease;
+        }
+
+        .card h3 a:hover { color: var(--category-color); text-decoration: none; }
+
+        .summary {
+            display: -webkit-box;
+            margin: 11px 0 0;
+            overflow: hidden;
+            color: var(--text-soft);
+            font-size: 14px;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: end;
+            justify-content: flex-end;
+            min-height: 28px;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--category-color);
+            font-size: 12px;
+            font-weight: 760;
+        }
+
+        .read-more svg { transition: transform 150ms ease; }
+        .read-more:hover { text-decoration: none; }
+        .read-more:hover svg { transform: translateX(3px); }
+
+        .empty { margin-top: 24px; }
+        .empty p { margin-bottom: 0; color: var(--muted); }
+
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 50px;
+            padding: 24px 4px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        @media (max-width: 860px) {
+            .hero-content { grid-template-columns: 1fr; gap: 28px; }
+            .stats { max-width: 480px; }
+            .filter-panel { grid-template-columns: 1fr minmax(260px, 1.3fr); }
+            .current-view { display: none; }
+        }
+
+        @media (max-width: 720px) {
+            main { width: min(100% - 20px, 1160px); padding-top: 10px; }
+            .hero { padding: 18px 18px 24px; border-radius: 22px; }
+            .site-nav { padding-bottom: 18px; }
+            .brand > span:last-child { display: none; }
+            .nav-link span { display: none; }
+            .nav-link { width: 40px; padding: 0; }
+            .hero-content { padding-top: 26px; }
+            h1 { font-size: clamp(39px, 13vw, 58px); }
+            .filter-panel {
+                top: 8px;
+                grid-template-columns: 1fr;
+                gap: 11px;
+                padding: 13px;
+                border-radius: 17px;
+            }
+            .filter-copy { display: none; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .card { min-height: 0; }
+            .section-heading { align-items: center; }
+            footer { align-items: flex-start; flex-direction: column; gap: 7px; }
+        }
+
+        @media (max-width: 430px) {
+            .hero-meta { display: grid; gap: 7px; }
+            .stats { gap: 7px; }
+            .stat { padding: 14px 8px; }
+            .stat span { font-size: 10px; }
+            .card { padding: 19px 17px 16px; border-radius: 17px; }
+            .card-meta-top { align-items: flex-start; flex-direction: column; gap: 8px; }
+            .source-badge { max-width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <main id="main-content">
+        <header class="hero">
+            <nav class="site-nav" aria-label="主要导航">
+                <a class="brand" href="../index.html">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 5.5h10.5A2.5 2.5 0 0 1 18 8v10.5H7.5A2.5 2.5 0 0 1 5 16V5.5Z"/>
+                            <path d="M8.5 9h6M8.5 12h6M8.5 15h3.5M18 9h1a1 1 0 0 1 1 1v6.5a2 2 0 0 1-2 2"/>
+                        </svg>
+                    </span>
+                    <span>今日知览</span>
+                </a>
+                <div class="nav-actions">
+                    <a class="nav-link" href="../index.html" title="今天">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M5 5h14v14H5zM8 3v4M16 3v4M5 9h14"/>
+                        </svg>
+                        <span>今天</span>
+                    </a>
+                    <a class="nav-link" href="index.html" title="历史归档">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M4 7h16M6 4h12l1 3v13H5V7l1-3ZM9 11h6"/>
+                        </svg>
+                        <span>归档</span>
+                    </a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" title="切换明暗主题" aria-label="切换明暗主题">
+                        <span id="theme-icon" aria-hidden="true">☾</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <div>
+                    <span class="eyebrow"><span class="live-dot"></span> DAILY BRIEFING</span>
+                    <h1><span>今日知览</span></h1>
+                    <p class="subtitle">科技、财经、科学、游戏与每日要闻，一页掌握今天值得关注的内容。</p>
+                    <div class="hero-meta">
+                        <span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M5 5h14v14H5zM8 3v4M16 3v4M5 9h14"/>
+                            </svg>
+                            2026-12-02
+                        </span>
+                        <span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5 6.8 15M17.2 9l2.6-1.5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                            </svg>
+                            每日 08:30 自动更新
+                        </span>
+                    </div>
+                </div>
+                <div class="stats" aria-label="日报统计">
+                    <div class="stat"><strong>72</strong><span>今日收录</span></div>
+                    <div class="stat"><strong>23</strong><span>免费信息源</span></div>
+                    <div class="stat"><strong>6</strong><span>内容频道</span></div>
+                </div>
+            </div>
+        </header>
+
+
+
+        <div class="filter-panel" id="filter-panel">
+            <div class="filter-copy">
+                <span class="filter-title">你想看什么？</span>
+                <span class="filter-hint">切换后只显示所选频道</span>
+            </div>
+
+    <label class="select-control" for="category-select">
+        <span class="select-label">内容类型</span>
+        <span class="select-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 6.5h16M7 12h10M10 17.5h4"/>
+            </svg>
+            <select
+                id="category-select"
+                data-default-category="今日精选"
+                aria-label="选择要查看的内容类型"
+            >
+                <option value="今日精选" data-count="10" data-color="#059669" selected>今日精选 · 10 条</option><option value="科技" data-count="15" data-color="#2563eb">科技 · 15 条</option><option value="财经商业" data-count="15" data-color="#0f766e">财经商业 · 15 条</option><option value="科学探索" data-count="6" data-color="#0891b2">科学探索 · 6 条</option><option value="游戏" data-count="12" data-color="#db2777">游戏 · 12 条</option><option value="国内要闻" data-count="14" data-color="#ea580c">国内要闻 · 14 条</option><option value="__all__" data-count="72" data-color="#6366f1">全部内容 · 72 条</option>
+            </select>
+            <svg class="select-chevron" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m7 9.5 5 5 5-5"/>
+            </svg>
+        </span>
+    </label>
+
+            <div class="current-view" aria-live="polite">
+                <span class="current-view-dot" aria-hidden="true"></span>
+                <span id="active-category-name">今日精选</span>
+                <strong id="active-category-count">10 条</strong>
+            </div>
+        </div>
+
+        <noscript>
+            <style>.content-section[hidden] { display: block !important; }</style>
+            <p class="noscript-message">启用 JavaScript 后可以使用分类下拉筛选；当前仍会显示全部内容。</p>
+        </noscript>
+
+
+            <section
+                class="content-section"
+                id="73878a7377"
+                data-category="今日精选"
+                style="--category-color: #059669"
+
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>今日精选</h2>
+                    </div>
+                    <span class="section-count">10 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">IT之家</span>
+                        <time datetime="2026-12-01T14:56:22+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 22:56
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ithome.com/1/035/371.htm" target="_blank" rel="noopener noreferrer">英伟达 CEO 黄仁勋：公司遵守美国出口管制，承诺 Megaspeed 未向中国转运芯片</a></h3>
+                    <p class="summary">IT之家 12 月 1 日消息，当地时间 12 月 1 日，英伟达 CEO 黄仁勋向美国国会提交书面声明，否认新加坡云计算公司 Megaspeed 将英伟达芯片转运至中国。 黄仁勋表示，他在与黄乐（Alice Huang）交往期间不认为自己曾向对方泄露英伟达敏感或机密信息。据他所知，Megaspeed 也没有将英伟达芯片转运至中国。 他强调，英伟达遵守所有适用的出口管制和国家安全法律，也没有向任何其认为存在或将会存在向中国转移芯片行为的客户出售受限芯片。同样，Megaspeed 也已否认存在向中国转运芯片的行为。 在这份长达 5 页的声明中，黄仁勋还回顾了自己的成长经历、英伟达的发展历程，并阐述了美国人工智能产业竞争和芯片出口管制政策方面的立场。 在谈及个人生活时，黄仁勋公开承认自己曾对妻子不忠，并向妻子、子女和家人道歉。他表示，自己的行为伤害了家人，也给自己与同事共同建立的公司带来了动荡，对此承担全部责任，并承诺努力修复家庭关……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ithome.com/1/035/371.htm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网财经</span>
+                        <time datetime="2026-12-01T15:16:39+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:16
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/cj/2026/12-01/10741014.shtml" target="_blank" rel="noopener noreferrer">盘活集体产业空间 北京丰台发布“三库一策双平台”招商服务体系</a></h3>
+                    <p class="summary">中新网北京12月1日电 “遇见丰台共创未来”——“京农招商”丰台区集体产业空间推介暨招商服务体系创新发布会1日在北京10号线“青创村”概念验证及展示中心举办。北京市丰台区对外发布“三库一策双平台”乡村集体资产招商服务体系，打通城乡要素双向流动通道，让村集体资产规范增值、让市场资本精准找空间，实现村集体经济提质增效与企业投资发展双向共赢。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/cj/2026/12-01/10741014.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国科学院科研进展</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cas.cn/../../syky/202612/t20261201_5125374.shtml" target="_blank" rel="noopener noreferrer">加密流量检测技术研究取得进展</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.cas.cn/../../syky/202612/t20261201_5125374.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">3DM</span>
+                        <time datetime="2026-12-01T16:19:18.238112+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.3dmgame.com/news/202612/3961838.html" target="_blank" rel="noopener noreferrer">消息称英伟达已制定RTX 60游戏GPU的发布计划</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.3dmgame.com/news/202612/3961838.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网社会</span>
+                        <time datetime="2026-12-01T15:28:38+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:28
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/sh/2026/12-01/10741025.shtml" target="_blank" rel="noopener noreferrer">&quot;读懂中国”会场关注AI：为中医药创新提供新路径</a></h3>
+                    <p class="summary">中新网广州12月1日电 (记者 王坚)“新质生产力与中医药创新论坛”于1日在2026年“读懂中国”国际会议(广州)召开期间举办。围绕“人工智能助力中医药创新发展”议题，与会专家学者就人工智能推动中医辨证走向客观化、个体化，人工智能重塑中医药基础研究范式，中药全链条的标准化、智能化等议题进行讨论。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/sh/2026/12-01/10741025.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">小众软件</span>
+                        <time datetime="2026-12-01T09:19:20+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 17:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.appinn.com/linux-usb2shell/" target="_blank" rel="noopener noreferrer">插上U盘就获得 root 权限，Linux 曝出只在电影里才能见到的安全漏洞 usb2shell（CVE-2026-98232）</a></h3>
+                    <p class="summary">电影里经常有这样的情节：黑客来到一台电脑前，插入一个神秘的 USB 设备，屏幕开始滚动代码，几秒钟之后，就获得了整台电脑的控制权。 现在，这个场景真的在 Linux 上实现了。 安全研究人员近日公开了</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.appinn.com/linux-usb2shell/" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">每日经济新闻</span>
+                        <time datetime="2026-12-02T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.nbd.com.cn/articles/2026-12-02/4665076.html" target="_blank" rel="noopener noreferrer">“四连板”603373，提示风险</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.nbd.com.cn/articles/2026-12-02/4665076.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">科学网</span>
+                        <time datetime="2026-12-01T16:19:12.790945+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://news.sciencenet.cn/htmlnews/2026/12/575654.shtm" target="_blank" rel="noopener noreferrer">中巴合作蓝藻等实验样品随神舟二十三号返回</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://news.sciencenet.cn/htmlnews/2026/12/575654.shtm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">机核</span>
+                        <time datetime="2026-12-01T13:24:11+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 21:24
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gcores.com/articles/222965" target="_blank" rel="noopener noreferrer">不止于流量曝光：国产游戏出海，如何在海外直播间被看懂？</a></h3>
+                    <p class="summary">作者：柏亚舟 2026年的中国游戏出海，正处于一种微妙的“冰火两重天”之中。 从大盘数据来看，增长依然强劲。2026年上半年，中国自主研发游戏在海外市场的实际销售收入达到123.72亿美元，同比增长30.22%；与此同时，中国客户端游戏国内收入同比增长27.92%，全球PC与主机游戏市场也保持着稳健的扩容态势。 但回到一线发行与市场团队的日常体感里，买量获客的难度却在陡增。根据Newzoo、AppsFlyer与Sensor Tower发布的2026年行业报告，随着AI技术大幅拉低了游戏开发与广告素材的生产门槛，全行业的创意物料正在泛滥——头部游戏广告主每季度产出的创意版本高达2,400至2,600个。 当所有人都能批量制造精美的买量素材时，出海营销的瓶颈已经从过去的“缺少素材”，彻底转向了“争夺玩家稀缺的注意力” 以及 “留住高价值核心用户”。 尤其对于一款即将出海的 新游 而言——无论是带有深厚东方文化背景的动作大作，还是机制……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.gcores.com/articles/222965" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网即时</span>
+                        <time datetime="2026-12-01T15:47:19+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:47
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/ty/2026/12-01/10741030.shtml" target="_blank" rel="noopener noreferrer">2比4，世界杯赛场，U17国足错失历史性突破</a></h3>
+                    <p class="summary">中新网北京12月1日电 北京时间12月1日晚，在卡塔尔多哈举行的2026年U17男足世界杯(世少赛)1/16决赛中，中国队以2比4不敌塞尔维亚队，无缘16强。中国男足各级国字号队伍在世界杯赛事(含世青赛、世少赛)淘汰赛阶段仍一胜难求。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/ty/2026/12-01/10741030.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+            <section
+                class="content-section"
+                id="3d078fbc4e"
+                data-category="科技"
+                style="--category-color: #2563eb"
+                 hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>科技</h2>
+                    </div>
+                    <span class="section-count">15 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">IT之家</span>
+                        <time datetime="2026-12-01T15:39:35+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:39
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ithome.com/1/035/374.htm" target="_blank" rel="noopener noreferrer">长安启源 NEVO X 概念车全球首秀：可折叠方向盘 + 无 B 柱，聚焦 L4 级未来座舱</a></h3>
+                    <p class="summary">IT之家 12 月 1 日消息，今日，长安启源 NEVO X 概念车在泰国车展迎来全球首秀。 该车定位 L4 级智能座舱概念产品，核心看点集中在“天枢未来座舱”的可折叠方向盘、可旋转零重力座椅和无 B 柱设计。 座舱布局方面，NEVO X 采用 4+2 灵活布局，通过座椅旋转和姿态变化，可在 4 座与 6 座模式间自由切换。长安启源表示，现有产品座舱布局相对固定，难以实现灵活调整，NEVO X 试图在这一层面做出突破。 在 L4 级自动驾驶场景下，NEVO X 配备可收缩方向盘和脚踏板，方向盘收起后座舱可转为休息或社交空间。IT之家注意到，其座舱内还集成数字显示天幕、环绕式氛围灯、光疗系统、环境控制与健康模式。 外观上，NEVO X 采用修长车身比例、短前悬长后悬，配合对开门与无 B 柱结构。无 B 柱设计在概念车中常用于展示空间通透性，但量产车需额外解决侧碰安全与车身刚性，这也是此类设计鲜少直接落地的主要原因。 长安启源明确表……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ithome.com/1/035/374.htm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">IT之家</span>
+                        <time datetime="2026-12-01T15:08:47+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:08
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ithome.com/1/035/373.htm" target="_blank" rel="noopener noreferrer">OpenSSL 4.1.1 发布，修复 16 个安全漏洞</a></h3>
+                    <p class="summary">IT之家 12 月 1 日消息，据科技媒体 Linuxiac 今天报道，OpenSSL 4.1.1 现已发布，共计修复 16 项安全漏洞，其中 3 项为中危漏洞，另外 13 项为低危漏洞， 建议所有用户尽快更新 。 据介绍，其中一项比较严重的漏洞（IT之家注：CVE-2026-120665）影响了启用加密客户端问候（ECH）时的服务器名称验证机制，攻击者可能利用该漏洞冒充服务器。 另一项漏洞（CVE-2026-120667）涉及在对超大 ASN.1 对象重新编码时发生的堆缓冲区溢出，可能导致拒绝服务攻击。 第三项中危漏洞（CVE-2026-123780）与 TLS 和 DTLS 握手期间缺乏内存消耗限制有关。攻击者无需通过身份验证，就可能利用该漏洞耗尽服务器内存。采用默认配置的服务器同样会受到影响。 其余 13 项漏洞涉及加密库的多个部分，包括 QUIC 流处理、TLS 1.3 密钥交换、X.509 证书验证，以及 AES-GC……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ithome.com/1/035/373.htm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">IT之家</span>
+                        <time datetime="2026-12-01T14:56:23+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 22:56
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ithome.com/1/035/372.htm" target="_blank" rel="noopener noreferrer">日本最大电力企业 JERA 遭黑客攻击，400 余项数据被窃取</a></h3>
+                    <p class="summary">IT之家 12 月 1 日消息，日本最大电力生产企业 JERA 上周末发布声明，称公司遭遇数据泄露，黑客成功入侵其内部系统并窃取数据。 JERA 表示，黑客在此次攻击中窃取了 400 多项数据，被盗数据包括商业合作伙伴信息以及部分尚未具体披露的电子邮箱地址， 不涉及财务信息 。 JERA 强调，此次事故并没有影响其发电设施及电力供应业务。 IT之家注：JERA 成立于 2015 年 4 月，是中部电力和东京电力共同设立的合资企业，由两家公司全资持有。该公司装机发电容量约为 67GW，发电量约占日本全国电力供应总量的三分之一。 今年以来，日本多家知名企业接连遭受网络攻击。受影响的企业包括日本麦当劳、日本经济新闻、日本航空（JAL）、KDDI、第一兴商、IDC Frontier、Sakura Internet、日本交通、日本新百伦、NHK 文化中心、京王集团、乐天证券、Paiza、无印良品、松屋、日本汉堡王、宜得利、BOOKOFF……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ithome.com/1/035/372.htm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">IT之家</span>
+                        <time datetime="2026-12-01T14:56:22+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 22:56
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ithome.com/1/035/371.htm" target="_blank" rel="noopener noreferrer">英伟达 CEO 黄仁勋：公司遵守美国出口管制，承诺 Megaspeed 未向中国转运芯片</a></h3>
+                    <p class="summary">IT之家 12 月 1 日消息，当地时间 12 月 1 日，英伟达 CEO 黄仁勋向美国国会提交书面声明，否认新加坡云计算公司 Megaspeed 将英伟达芯片转运至中国。 黄仁勋表示，他在与黄乐（Alice Huang）交往期间不认为自己曾向对方泄露英伟达敏感或机密信息。据他所知，Megaspeed 也没有将英伟达芯片转运至中国。 他强调，英伟达遵守所有适用的出口管制和国家安全法律，也没有向任何其认为存在或将会存在向中国转移芯片行为的客户出售受限芯片。同样，Megaspeed 也已否认存在向中国转运芯片的行为。 在这份长达 5 页的声明中，黄仁勋还回顾了自己的成长经历、英伟达的发展历程，并阐述了美国人工智能产业竞争和芯片出口管制政策方面的立场。 在谈及个人生活时，黄仁勋公开承认自己曾对妻子不忠，并向妻子、子女和家人道歉。他表示，自己的行为伤害了家人，也给自己与同事共同建立的公司带来了动荡，对此承担全部责任，并承诺努力修复家庭关……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ithome.com/1/035/371.htm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">极客公园</span>
+                        <time datetime="2026-12-01T14:31:48+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 22:31
+                        </time>
+                    </div>
+                    <h3><a href="http://www.geekpark.net/news/374753" target="_blank" rel="noopener noreferrer">1 颗镜头+ 1 个配件，影石用两年时间，找到运动相机的新增长曲线</a></h3>
+                    <p class="summary">一个月前，我首次见到影石新一代运动相机 Ace Pro 3 时，产品经理的第一个演示动作，就让我吃了一惊： 他拿起相机，按住镜头外圈一转，直接把机身那块凸出的超广角镜头拧了下来。 要知道，从 GoPro 把相机绑上冲浪板那天起，超广角就一直长在运动相机的脸上。改变镜头形态，几乎可以算得上是「打破祖宗家法」的行为。 但运动相机正在变得越来越「不运动」。除了冲浪、跳伞、滑雪等运动场景，更多用户开始用它拍摄 vlog、记录旅行和生活。在影石的用户调研中， 用运动相机拍摄运动和生活场景的比例 ， 几乎已经达到了 50:50 。 如果再装上「街拍手柄」这个近最两年越来越火的配件，运动相机的外形越来越接近一台小型微单。 有两个很有意思的细节。当我把测试样机第一次带回编辑时，大部分同事拿起产品的第一直觉，是单手抬起用它拍了张照片；关心这个手柄配件价格的同事，甚至比关心相机本身价格的比例还高。 拧下一片镜头，看起来简单，背后却牵出一串工程难题：……</p>
+                    <div class="card-footer"><a class="read-more" href="http://www.geekpark.net/news/374753" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">极客公园</span>
+                        <time datetime="2026-12-01T13:28:22+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 21:28
+                        </time>
+                    </div>
+                    <h3><a href="http://www.geekpark.net/news/374752" target="_blank" rel="noopener noreferrer">互相猜忌的硅谷，又一起给 AI「自进化」喊刹车</a></h3>
+                    <p class="summary">在沉寂了一段时间后，关于是否要给 AI 模型发展减速这件事的讨论，又被 Anthropic 和 OpenAI 两家点着了。 11 月 30 日，Anthropic CEO Dario Amodei 发表长文，说公司先给自己定下试验性的规矩，能力明显更强的新模型训练完后，头 14 天不拿去研究怎么提升下一代模型。他还说，公司把下一代模型的训练从 11 月推到了明年 1 月。 同一天，OpenAI CEO Sam Altman 等人也联名发文，主张超级智能比人聪明多少应该有上限。 Anthropic 点名要限的这种自进化，另一个名字叫递归自我改进，缩写是 RSI，就是让 AI 帮着造下一代 AI。而两家共同的对手谷歌，这个秋天刚靠它回到第一。 11 月早些时候，旧金山的一场开发者大会上，谷歌负责 Gemini 出厂调教的副总裁 Melvin Johnson 上台，头一件事是把外界骂谷歌的话念了一遍。8 月初一篇文章的标题是「Gemi……</p>
+                    <div class="card-footer"><a class="read-more" href="http://www.geekpark.net/news/374752" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">极客公园</span>
+                        <time datetime="2026-12-01T12:01:09+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 20:01
+                        </time>
+                    </div>
+                    <h3><a href="http://www.geekpark.net/news/374751" target="_blank" rel="noopener noreferrer">在手机上做 AI 视频，LibTV APP 真让我玩爽了</a></h3>
+                    <p class="summary">作者｜ Moonshot 编辑｜郑玄 这是我第三次体验 AI 视频创作工具 LibTV，这一次，我拿它来玩梗了。 第一次体验 LibTV 时，我花了不少时间研究它的无限画布，琢磨不同模型、素材和节点之间如何协作。后来 LibTV 上线了 Agent，我又尝试全程只用自然语言，和 AI 一起做短片。 12 月 1 日，LibTV 正式推出了 APP，这次的 Slogan 是「无限画布，装进口袋！」 下载 APP 后，我没想过要做什么正经的创作项目，反而用手机做了不少抽象的 GTA 二创视频。 这一次，我真的觉得 LibTV「好玩」起来了。 01 做 AI 视频，跟套滤镜一样简单 LibTV APP 提供了两种创作方式：对话创作和无限画布。 对话创作和我们平时使用的 AI 很像。打开一个独立的对话窗口，直接告诉 Agent 想做什么。后续的生成进度、修改意见，都可以在同一个窗口里持续跟进，就像打开了 AI 视频版的 ChatGPT。……</p>
+                    <div class="card-footer"><a class="read-more" href="http://www.geekpark.net/news/374751" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">爱范儿</span>
+                        <time datetime="2026-12-01T10:54:11+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 18:54
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ifanr.com/1697071?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">实测 LibTV APP：把「无限画布」装进口袋，随时随地都能开始创作</a></h3>
+                    <p class="summary">把「摄影机」装进口袋之后 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ifanr.com/1697071?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">小众软件</span>
+                        <time datetime="2026-12-01T09:19:20+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 17:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.appinn.com/linux-usb2shell/" target="_blank" rel="noopener noreferrer">插上U盘就获得 root 权限，Linux 曝出只在电影里才能见到的安全漏洞 usb2shell（CVE-2026-98232）</a></h3>
+                    <p class="summary">电影里经常有这样的情节：黑客来到一台电脑前，插入一个神秘的 USB 设备，屏幕开始滚动代码，几秒钟之后，就获得了整台电脑的控制权。 现在，这个场景真的在 Linux 上实现了。 安全研究人员近日公开了</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.appinn.com/linux-usb2shell/" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">爱范儿</span>
+                        <time datetime="2026-12-01T09:08:54+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 17:08
+                        </time>
+                    </div>
+                    <h3><a href="https://www.ifanr.com/1697035?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">后 AI 时代，创造力即生产力</a></h3>
+                    <p class="summary">当制造不再是少数人掌握的手艺，制造就能成为每个人的生产力 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.ifanr.com/1697035?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">少数派</span>
+                        <time datetime="2026-12-01T09:08:45+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 17:08
+                        </time>
+                    </div>
+                    <h3><a href="https://sspai.com/post/119862" target="_blank" rel="noopener noreferrer">社区速递 168｜PITAKA 手机壳、苹果年度打分与双十一退烧</a></h3>
+                    <p class="summary">除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文</p>
+                    <div class="card-footer"><a class="read-more" href="https://sspai.com/post/119862" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">小众软件</span>
+                        <time datetime="2026-12-01T08:58:05+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 16:58
+                        </time>
+                    </div>
+                    <h3><a href="https://www.appinn.com/file-browser-quantum/" target="_blank" rel="noopener noreferrer">15 岁开发，3.58 万 Star，开源文件管理器 File Browser 的告别与新生：File Browser Quantum</a></h3>
+                    <p class="summary">拥有 3.58 万 GitHub Star 的经典开源文件管理器 File Browser，已于 2026 年 9 月 1 日正式归档，停止了所有功能更新、Bug 修复和安全更新。 有意思的是，这是原</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.appinn.com/file-browser-quantum/" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">小众软件</span>
+                        <time datetime="2026-12-01T07:55:54+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 15:55
+                        </time>
+                    </div>
+                    <h3><a href="https://www.appinn.com/fluxdown/" target="_blank" rel="noopener noreferrer">下载工具不必装一堆！FluxDown 一站式搞定多平台、多协议下载，限时 69 元</a></h3>
+                    <p class="summary">今天介绍的，是一款让我惊叹了好几天的下载工具：FluxDown。 动笔之前，我想过好几个宣传噱头：加强版 IDM、全协议下载神器、下载工具的究极进化…… 但想来想去，还是觉得有一句话最能表达我的真实感</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.appinn.com/fluxdown/" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">少数派</span>
+                        <time datetime="2026-12-01T07:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 15:00
+                        </time>
+                    </div>
+                    <h3><a href="https://sspai.com/post/119848" target="_blank" rel="noopener noreferrer">往返日本数次，这是我的东京购物地图</a></h3>
+                    <p class="summary">Hello Tokyo，下次我再带着空行李与你相见。 查看全文</p>
+                    <div class="card-footer"><a class="read-more" href="https://sspai.com/post/119848" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">极客公园</span>
+                        <time datetime="2026-12-01T05:58:59+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 13:58
+                        </time>
+                    </div>
+                    <h3><a href="http://www.geekpark.net/news/374731" target="_blank" rel="noopener noreferrer">Chatgpt 发布 4 周年：一次人类历史上最陡峭的技术加速</a></h3>
+                    <p class="summary">作者｜宇航猿 编辑｜靖宇 不久前，就在 ChatGPT 迎来四周岁生日的前夕，剑桥词典公布了 2026 年的年度词汇。最终当选的词令人有些意外，没有落在某个前沿技术术语上，直接给了一个最基础的单词： 「human」（人类）。 剑桥词典选出的年度词汇——人类｜图片来源：Cambridge Dictionary 词典编辑部给出的理由很扎实。随着人工智能深度渗透日常，人们在过去一年里开始高频使用「human-made」「human-generated」这类复合词。同时进入年度词汇短名单的，还有代表智能体的「agent」，和代表非数字模拟世界的「analogue」。 当机器的产出在越来越多维度上逼近甚至超过常人，全社会都在做同一件事，反复确认人与机器的边界究竟在哪里 。 把日历翻回 2022 年 11 月 30 日。 4 年之前 Sam Altman 曝光了 ChatGPT| 图片来源：X 那天 OpenAI 只是低调上线了一个基于 G……</p>
+                    <div class="card-footer"><a class="read-more" href="http://www.geekpark.net/news/374731" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+            <section
+                class="content-section"
+                id="1c306968f0"
+                data-category="财经商业"
+                style="--category-color: #0f766e"
+                 hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>财经商业</h2>
+                    </div>
+                    <span class="section-count">15 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">每日经济新闻</span>
+                        <time datetime="2026-12-02T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.nbd.com.cn/articles/2026-12-02/4665076.html" target="_blank" rel="noopener noreferrer">“四连板”603373，提示风险</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.nbd.com.cn/articles/2026-12-02/4665076.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">第一财经</span>
+                        <time datetime="2026-12-01T16:18:56.263396+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:18
+                        </time>
+                    </div>
+                    <h3><a href="https://www.yicai.com/news/103463236.html" target="_blank" rel="noopener noreferrer">月销3万已经挤不进新势力车企前五了</a></h3>
+                    <p class="summary">11月零售同比依然显著负增长。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.yicai.com/news/103463236.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">第一财经</span>
+                        <time datetime="2026-12-01T16:18:56.263396+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:18
+                        </time>
+                    </div>
+                    <h3><a href="https://www.yicai.com/news/103463207.html" target="_blank" rel="noopener noreferrer">四家券商拟出资超50亿加码股权投资，后续投资策略如何分化</a></h3>
+                    <p class="summary">在分析师看来，券商的股权投资业务的策略，正在分化为“概率生意”与“认知生意”两类，但其最终收益都与头部项目高度绑定。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.yicai.com/news/103463207.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">第一财经</span>
+                        <time datetime="2026-12-01T16:18:56.263396+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:18
+                        </time>
+                    </div>
+                    <h3><a href="https://www.yicai.com/news/103463208.html" target="_blank" rel="noopener noreferrer">高位科技“妖股”批量跌停，短线资金博弈情绪降温</a></h3>
+                    <p class="summary">&quot;概念傍身&quot; 是共同特征，市场赋予的概念标签与公司公告披露的实际业务之间存在明显落差。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.yicai.com/news/103463208.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网财经</span>
+                        <time datetime="2026-12-01T15:36:10+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:36
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/cj/2026/12-01/10741028.shtml" target="_blank" rel="noopener noreferrer">首届超级智能体大赛（中国·广州）各奖项揭晓</a></h3>
+                    <p class="summary">中新网广州12月1日电 (记者 程景伟)“广新杯·首届超级智能体大赛(中国·广州)”产业对接大会12月1日在广州知识城国际会展中心举行。会上，大赛各奖项揭晓，“图纸译解者·行业智脑——AI+智能建造认知智能体项目”摘得冠军。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/cj/2026/12-01/10741028.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网财经</span>
+                        <time datetime="2026-12-01T15:30:16+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:30
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/cj/2026/12-01/10741027.shtml" target="_blank" rel="noopener noreferrer">AI内容生态大会：在浙江温州龙湾看见“人”的作用</a></h3>
+                    <p class="summary">中新网温州12月1日电(张益聪)年轻创作者、高校师生、城市主理人……1日，“智汇温州·创意出海”AI内容生态大会在浙江温州国际云软件谷启幕，四大赛事同步启动、两座城市主理人签约落地、SeeBay创作平台用户突破15万名，AIGC产业在此生根发芽。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/cj/2026/12-01/10741027.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网财经</span>
+                        <time datetime="2026-12-01T15:23:24+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:23
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/cj/2026/12-01/10741017.shtml" target="_blank" rel="noopener noreferrer">全国首票进境保税维修直升机成品内销业务落地苏州</a></h3>
+                    <p class="summary">中新网苏州12月1日电(刘卫鑫 朱蕾 常慕城)全国首票进境保税维修直升机成品内销业务日前落地苏州高新区综合保税区。一架完成全套保税维修、取得适航证明的大型多用途运输直升机，获准直接销往国内市场，目前已进入打包交付阶段。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/cj/2026/12-01/10741017.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网财经</span>
+                        <time datetime="2026-12-01T15:16:39+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:16
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/cj/2026/12-01/10741014.shtml" target="_blank" rel="noopener noreferrer">盘活集体产业空间 北京丰台发布“三库一策双平台”招商服务体系</a></h3>
+                    <p class="summary">中新网北京12月1日电 “遇见丰台共创未来”——“京农招商”丰台区集体产业空间推介暨招商服务体系创新发布会1日在北京10号线“青创村”概念验证及展示中心举办。北京市丰台区对外发布“三库一策双平台”乡村集体资产招商服务体系，打通城乡要素双向流动通道，让村集体资产规范增值、让市场资本精准找空间，实现村集体经济提质增效与企业投资发展双向共赢。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/cj/2026/12-01/10741014.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">钛媒体</span>
+                        <time datetime="2026-12-01T12:32:07+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 20:32
+                        </time>
+                    </div>
+                    <h3><a href="https://www.tmtpost.com/8224369.html" target="_blank" rel="noopener noreferrer">三年之后，白鸦终于把有赞“拆”了</a></h3>
+                    <p class="summary">一家SaaS公司亲手拆掉自己的品类身份，换一张进入更大牌桌的门票。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.tmtpost.com/8224369.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">钛媒体</span>
+                        <time datetime="2026-12-01T12:15:07+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 20:15
+                        </time>
+                    </div>
+                    <h3><a href="https://www.tmtpost.com/8224505.html" target="_blank" rel="noopener noreferrer">汽车智能化的下半场，需要重新理解生态</a></h3>
+                    <p class="summary">汽车智能化走到今天，比拼的已经不是谁的车更聪明，而是谁能把这份聪明，真正安放进人的日常。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.tmtpost.com/8224505.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">钛媒体</span>
+                        <time datetime="2026-12-01T11:40:10+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 19:40
+                        </time>
+                    </div>
+                    <h3><a href="https://www.tmtpost.com/8223875.html" target="_blank" rel="noopener noreferrer">AI“掏空”消费电子</a></h3>
+                    <p class="summary">手机、电脑、智能影像和投影仪，谁最受伤？</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.tmtpost.com/8223875.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">钛媒体</span>
+                        <time datetime="2026-12-01T11:18:24+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 19:18
+                        </time>
+                    </div>
+                    <h3><a href="https://www.tmtpost.com/8224491.html" target="_blank" rel="noopener noreferrer">一场国资体系内的资产迁徙：亏损的广百股份欲掏10.67亿元收控股股东资产 | 并购一线</a></h3>
+                    <p class="summary">广州国资文旅商贸板块梳理提速</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.tmtpost.com/8224491.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">每日经济新闻</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.nbd.com.cn/articles/2026-12-01/4664454.html" target="_blank" rel="noopener noreferrer">清退上海乐家公寓四百多住户已被官方叫停！百万元“买房”竟属无效合同，房款流向疑点重重</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.nbd.com.cn/articles/2026-12-01/4664454.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">每日经济新闻</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.nbd.com.cn/articles/2026-12-01/4664511.html" target="_blank" rel="noopener noreferrer">LV换帅、中国区掌门去留成谜、阿尔诺密会山下有松：LVMH重新理解中国消费者还来得及？</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.nbd.com.cn/articles/2026-12-01/4664511.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">每日经济新闻</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.nbd.com.cn/articles/2026-12-01/4664161.html" target="_blank" rel="noopener noreferrer">锚定氢硼聚变商业化探索，新奥入选南方周末“年度科创实践案例”</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.nbd.com.cn/articles/2026-12-01/4664161.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+            <section
+                class="content-section"
+                id="e41b915e32"
+                data-category="科学探索"
+                style="--category-color: #0891b2"
+                 hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>科学探索</h2>
+                    </div>
+                    <span class="section-count">6 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">科学网</span>
+                        <time datetime="2026-12-01T16:19:12.790945+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://news.sciencenet.cn/htmlnews/2026/12/575654.shtm" target="_blank" rel="noopener noreferrer">中巴合作蓝藻等实验样品随神舟二十三号返回</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://news.sciencenet.cn/htmlnews/2026/12/575654.shtm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">科学网</span>
+                        <time datetime="2026-12-01T16:19:12.790945+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://news.sciencenet.cn/htmlnews/2026/12/575622.shtm" target="_blank" rel="noopener noreferrer">AI时代，大学如何倒逼学生夺回“思考主权”</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://news.sciencenet.cn/htmlnews/2026/12/575622.shtm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">科学网</span>
+                        <time datetime="2026-12-01T16:19:12.790945+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://news.sciencenet.cn/htmlnews/2026/12/575657.shtm" target="_blank" rel="noopener noreferrer">直播预告|2026粤港澳院士峰会</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://news.sciencenet.cn/htmlnews/2026/12/575657.shtm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">科学网</span>
+                        <time datetime="2026-12-01T16:19:12.790945+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://news.sciencenet.cn/htmlnews/2026/12/575656.shtm" target="_blank" rel="noopener noreferrer">直播预告|2026年度重点项目成果投融资对接会</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://news.sciencenet.cn/htmlnews/2026/12/575656.shtm" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国科学院科研进展</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cas.cn/../../syky/202612/t20261201_5125374.shtml" target="_blank" rel="noopener noreferrer">加密流量检测技术研究取得进展</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.cas.cn/../../syky/202612/t20261201_5125374.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国科学院科研进展</span>
+                        <time datetime="2026-11-30T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            11-30 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cas.cn/../../syky/202611/t20261130_5125257.shtml" target="_blank" rel="noopener noreferrer">研究阐明序列记忆的“组装”与“重组”机制</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.cas.cn/../../syky/202611/t20261130_5125257.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+            <section
+                class="content-section"
+                id="ba08216f13"
+                data-category="游戏"
+                style="--category-color: #db2777"
+                 hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>游戏</h2>
+                    </div>
+                    <span class="section-count">12 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">3DM</span>
+                        <time datetime="2026-12-01T16:19:18.238112+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.3dmgame.com/news/202612/3961839.html" target="_blank" rel="noopener noreferrer">《战锤40K：战争黎明4》PC Gamer评测：系列最佳，也是近15年来最出色RTS</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.3dmgame.com/news/202612/3961839.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">3DM</span>
+                        <time datetime="2026-12-01T16:19:18.238112+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.3dmgame.com/news/202612/3961838.html" target="_blank" rel="noopener noreferrer">消息称英伟达已制定RTX 60游戏GPU的发布计划</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.3dmgame.com/news/202612/3961838.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">3DM</span>
+                        <time datetime="2026-12-01T16:19:18.238112+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.3dmgame.com/news/202612/3961837.html" target="_blank" rel="noopener noreferrer">GPU价格高得离谱 现在英伟达和SpaceX想把Vera Rubin送上太空</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.3dmgame.com/news/202612/3961837.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">3DM</span>
+                        <time datetime="2026-12-01T16:19:18.238112+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.3dmgame.com/news/202612/3961836.html" target="_blank" rel="noopener noreferrer">传Capcom和科乐美联合开发《生化危机》《寂静岭》联动游戏</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.3dmgame.com/news/202612/3961836.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">游民星空</span>
+                        <time datetime="2026-12-01T16:19:16.576097+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gamersky.com/news/202612/2257767.shtml" target="_blank" rel="noopener noreferrer">《影之刃零》承认存在删减！今日游民最热新闻大汇总</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.gamersky.com/news/202612/2257767.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">游民星空</span>
+                        <time datetime="2026-12-01T16:19:16.576097+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gamersky.com/news/202612/2257468.shtml" target="_blank" rel="noopener noreferrer">中国电影票房断崖式下跌！观众为啥不愿进电影院了？</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.gamersky.com/news/202612/2257468.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">游民星空</span>
+                        <time datetime="2026-12-01T16:19:16.576097+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gamersky.com/news/202612/2257751.shtml" target="_blank" rel="noopener noreferrer">TGA将有《漫威九头蛇》《钢铁侠》首曝？传闻汇总</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.gamersky.com/news/202612/2257751.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">游民星空</span>
+                        <time datetime="2026-12-01T16:19:16.576097+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:19
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gamersky.com/news/202612/2257760.shtml" target="_blank" rel="noopener noreferrer">黄仁勋登上美国国会！承认严重错误</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.gamersky.com/news/202612/2257760.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">机核</span>
+                        <time datetime="2026-12-01T15:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gcores.com/radios/222858" target="_blank" rel="noopener noreferrer">GTA6：与黑客同行 | 玩家说法 S2 Vol.0</a></h3>
+                    <p class="summary">本期时间轴制作：天行 欢迎来到《玩家说法 S2》！ 作为最新一季的第 0 期，我们必须要首先聊聊：现下最潮最 IN、同时也身处于风口浪尖的游戏——GTA6。 在它发售的前后，Rockstar 和黑客 Cyberleek 之间的攻防，实在是过于跌宕起伏了。然而，而眼下这个状态，只是这场旷日持久的 GTA6 与黑客大战的一个收尾。双方的较量，早在这个游戏还没有正式官宣之前，就锣鼓喧天地开场了.....</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.gcores.com/radios/222858" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">机核</span>
+                        <time datetime="2026-12-01T13:24:11+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 21:24
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gcores.com/articles/222965" target="_blank" rel="noopener noreferrer">不止于流量曝光：国产游戏出海，如何在海外直播间被看懂？</a></h3>
+                    <p class="summary">作者：柏亚舟 2026年的中国游戏出海，正处于一种微妙的“冰火两重天”之中。 从大盘数据来看，增长依然强劲。2026年上半年，中国自主研发游戏在海外市场的实际销售收入达到123.72亿美元，同比增长30.22%；与此同时，中国客户端游戏国内收入同比增长27.92%，全球PC与主机游戏市场也保持着稳健的扩容态势。 但回到一线发行与市场团队的日常体感里，买量获客的难度却在陡增。根据Newzoo、AppsFlyer与Sensor Tower发布的2026年行业报告，随着AI技术大幅拉低了游戏开发与广告素材的生产门槛，全行业的创意物料正在泛滥——头部游戏广告主每季度产出的创意版本高达2,400至2,600个。 当所有人都能批量制造精美的买量素材时，出海营销的瓶颈已经从过去的“缺少素材”，彻底转向了“争夺玩家稀缺的注意力” 以及 “留住高价值核心用户”。 尤其对于一款即将出海的 新游 而言——无论是带有深厚东方文化背景的动作大作，还是机制……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.gcores.com/articles/222965" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">机核</span>
+                        <time datetime="2026-12-01T13:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 21:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gcores.com/radios/222963" target="_blank" rel="noopener noreferrer">吉时放送 vol.6 ｜ 《影之刃零》联名创作始末</a></h3>
+                    <p class="summary">在结束快闪店、核聚变两场繁忙的线下活动后，今天《吉时放送》又迎来了久违的更新！ 这期节目我们邀请到参与过吉考斯众多项目的插画师记明老师，一起聊聊《影之刃零》联名的创作始末，同时还有即将发售的《女神异闻录5皇家版》联名介绍。 当然，我们也在节目中分享了一些冬季御寒的心得感受，欢迎大家收听。 本期依然会有转发抽奖福利，奖品为「吉考斯工业 × 影之刃零」魂主题T恤一件！</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.gcores.com/radios/222963" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">机核</span>
+                        <time datetime="2026-12-01T10:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 18:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.gcores.com/articles/222950" target="_blank" rel="noopener noreferrer">《Hela：鼠鼠奇旅》现已正式发售</a></h3>
+                    <p class="summary">由 Windup Games 开发、Knights Peak Interactive 全球发行、Boltray Games 负责中国市场发行的治愈系冒险游戏《Hela：鼠鼠奇旅》，于 12 月 1 日在 Steam 与 Epic Games Store 正式发售。玩家将化身一只灵巧小巧的小鼠，陪在善良而谨慎的女巫身边，守望她世代照料的土地，在助人与微小善举中发现意义、守护身边的世界。完整剧情支持单人独玩、本地分屏与好友并肩同玩，以及跨平台联机最多四人同行。 一段关于善意与陪伴的奇幻旅程 《Hela：鼠鼠奇旅》的故事从一封求助信开始：信寄到女巫小屋，她的微型鼠鼠魔宠们便穿越森林，赶去帮助需要援手的生灵。而这份旅程真正的底色，是人与世界之间的相互照看——森林、草地、湿地与洞穴构成一片广阔的原野，既能独自探索，也能结伴同行。 女巫会为小鼠备好一只注有魔力的背包。有了它，小鼠能走到更远、爬得更高，和世界互动的方式也随之更新、更加惬意：它……</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.gcores.com/articles/222950" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+            <section
+                class="content-section"
+                id="728a94fa89"
+                data-category="国内要闻"
+                style="--category-color: #ea580c"
+                 hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CURRENT CHANNEL</span>
+                        <h2>国内要闻</h2>
+                    </div>
+                    <span class="section-count">14 条内容</span>
+                </div>
+                <div class="cards-grid">
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网即时</span>
+                        <time datetime="2026-12-01T16:08:19+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-02 00:08
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/gn/2026/12-02/10741034.shtml" target="_blank" rel="noopener noreferrer">广电总局部署微短剧专项治理 切实解决低俗化等问题</a></h3>
+                    <p class="summary">12月1日，国家广播电视总局召开微短剧专项治理推进会。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/gn/2026/12-02/10741034.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网即时</span>
+                        <time datetime="2026-12-01T15:48:35+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:48
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/ty/2026/12-01/10741032.shtml" target="_blank" rel="noopener noreferrer">北京短池世锦赛首日诞生六项世界纪录 中国女队摘一银一铜</a></h3>
+                    <p class="summary">中新社北京12月1日电 (记者 国璇)2026年世界短池游泳锦标赛12月1日在国家游泳中心“水立方”开赛，当天诞生六项世界纪录。中国选手余依婷夺得女子200米个人混合泳银牌，李冰洁收获女子400米自由泳铜牌。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/ty/2026/12-01/10741032.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网社会</span>
+                        <time datetime="2026-12-01T15:47:55+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:47
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/sh/2026/12-01/10741031.shtml" target="_blank" rel="noopener noreferrer">2026世界闽南语金曲颁奖盛典厦门举行</a></h3>
+                    <p class="summary">中新社厦门12月1日电 (吴冠标)2026世界闽南语金曲颁奖盛典暨海峡两岸闽南语音乐大奖赛(简称“世界闽南语金曲盛典”)金曲奖颁奖盛典12月1日晚在福建厦门举办。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/sh/2026/12-01/10741031.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网即时</span>
+                        <time datetime="2026-12-01T15:47:19+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:47
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/ty/2026/12-01/10741030.shtml" target="_blank" rel="noopener noreferrer">2比4，世界杯赛场，U17国足错失历史性突破</a></h3>
+                    <p class="summary">中新网北京12月1日电 北京时间12月1日晚，在卡塔尔多哈举行的2026年U17男足世界杯(世少赛)1/16决赛中，中国队以2比4不敌塞尔维亚队，无缘16强。中国男足各级国字号队伍在世界杯赛事(含世青赛、世少赛)淘汰赛阶段仍一胜难求。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/ty/2026/12-01/10741030.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网社会</span>
+                        <time datetime="2026-12-01T15:35:18+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:35
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/sh/2026/12-01/10741029.shtml" target="_blank" rel="noopener noreferrer">《长城保护条例》施行20周年——“我们与长城的故事”系列活动在河北秦皇岛举办</a></h3>
+                    <p class="summary">中新网秦皇岛12月1日电 (王夏菲)1日，《长城保护条例》施行20周年——“我们与长城的故事”系列活动在河北省秦皇岛市山海关中国长城博物馆举办。相关行业代表齐聚长城脚下，就秦皇岛服务长城国家文化公园建设、长城文化资源利用、如何讲好长城故事，展开交流。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/sh/2026/12-01/10741029.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">中国新闻网社会</span>
+                        <time datetime="2026-12-01T15:28:38+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 23:28
+                        </time>
+                    </div>
+                    <h3><a href="https://www.chinanews.com.cn/sh/2026/12-01/10741025.shtml" target="_blank" rel="noopener noreferrer">&quot;读懂中国”会场关注AI：为中医药创新提供新路径</a></h3>
+                    <p class="summary">中新网广州12月1日电 (记者 王坚)“新质生产力与中医药创新论坛”于1日在2026年“读懂中国”国际会议(广州)召开期间举办。围绕“人工智能助力中医药创新发展”议题，与会专家学者就人工智能推动中医辨证走向客观化、个体化，人工智能重塑中医药基础研究范式，中药全链条的标准化、智能化等议题进行讨论。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.chinanews.com.cn/sh/2026/12-01/10741025.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">央广网国内</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889302.shtml" target="_blank" rel="noopener noreferrer">中国队2比4不敌对手 无缘U17男足世界杯16强</a></h3>
+                    <p class="summary">北京时间12月1日晚，U17男足世界杯1/16决赛，中国队2比4不敌塞尔维亚队，无缘16强。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889302.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">央广网国内</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889300.shtml" target="_blank" rel="noopener noreferrer">写着“0蔗糖”，这瓶饮料就能当水喝？</a></h3>
+                    <p class="summary">“蔗糖”是一种糖的名称，它不能替配料表和营养成分表回答所有问题，更不能替你决定一天喝多少。想减少甜饮料，可以先从少买一瓶、缩小分量、更多选择白水和不加糖的饮品做起。瓶身上的一个“0”，替代不了医生或营养专业人员给你的个体化建议。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889300.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">央广网国内</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889299.shtml" target="_blank" rel="noopener noreferrer">广西南宁警方通报男子追尾3车致2伤</a></h3>
+                    <p class="summary">12月1日，广西南宁市公安局交通管理支队发布警情通报。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.cnr.cn/newscenter/native/gd/20261201/t20261201_527889299.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">央广网国内</span>
+                        <time datetime="2026-12-01T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            12-01 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.cnr.cn/newscenter/native/gd/sz/20261201/t20261201_527889295.shtml" target="_blank" rel="noopener noreferrer">《习近平谈治国理政》第五卷阿拉伯文版埃及推介会在开罗举行</a></h3>
+                    <p class="summary">《习近平谈治国理政》第五卷阿拉伯文版埃及推介会12月1日在开罗举行，会议主题为“推进中埃命运共同体建设”。</p>
+                    <div class="card-footer"><a class="read-more" href="https://www.cnr.cn/newscenter/native/gd/sz/20261201/t20261201_527889295.shtml" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">新华网时政</span>
+                        <time datetime="2026-11-30T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            11-30 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.news.cn/politics/20261130/15c1ea55f1e94ac28b9d41d5e5bf1084/c.html" target="_blank" rel="noopener noreferrer">为河湖保护治理提供坚实制度保障——国新办发布会介绍全面推行河长制十周年有关情况</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.news.cn/politics/20261130/15c1ea55f1e94ac28b9d41d5e5bf1084/c.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">新华网时政</span>
+                        <time datetime="2026-11-30T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            11-30 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.news.cn/politics/20261130/2ef88a2b5dc2495e9c258dfd0b8d5545/c.html" target="_blank" rel="noopener noreferrer">2030年我国生物制造产值有望较“十四五”末翻番</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.news.cn/politics/20261130/2ef88a2b5dc2495e9c258dfd0b8d5545/c.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">新华网时政</span>
+                        <time datetime="2026-11-30T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            11-30 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.news.cn/politics/20261130/16cc550a881b4a61bfceacaa4cd6fd8c/c.html" target="_blank" rel="noopener noreferrer">奋力建设新时代“记者之家”——中国记协团结引领服务广大新闻工作者</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.news.cn/politics/20261130/16cc550a881b4a61bfceacaa4cd6fd8c/c.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-accent" aria-hidden="true"></div>
+                    <div class="card-meta-top">
+                        <span class="source-badge">新华网时政</span>
+                        <time datetime="2026-11-30T00:00:00+00:00">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="8"/>
+                                <path d="M12 8v4.5l3 1.5"/>
+                            </svg>
+                            11-30 08:00
+                        </time>
+                    </div>
+                    <h3><a href="https://www.news.cn/politics/20261130/88fee37e261341a3a876fbb049207229/c.html" target="_blank" rel="noopener noreferrer">世界艾滋病日丨我国不断织密筑牢艾滋病防治网络</a></h3>
+
+                    <div class="card-footer"><a class="read-more" href="https://www.news.cn/politics/20261130/88fee37e261341a3a876fbb049207229/c.html" target="_blank" rel="noopener noreferrer">阅读原文<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+                </article>
+                </div>
+            </section>
+
+
+        <footer>
+            <span>最后生成：2026-12-02 00:18 CST</span>
+            <span class="footer-badge"><span class="live-dot"></span> GitHub Actions 自动更新</span>
+        </footer>
+    </main>
+
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const selector = document.getElementById("category-select");
+            const sections = Array.from(document.querySelectorAll(".content-section"));
+            const filterPanel = document.getElementById("filter-panel");
+            const activeName = document.getElementById("active-category-name");
+            const activeCount = document.getElementById("active-category-count");
+            const themeToggle = document.getElementById("theme-toggle");
+            const themeIcon = document.getElementById("theme-icon");
+
+            const values = new Set(Array.from(selector.options, option => option.value));
+            const url = new URL(window.location.href);
+            const requested = url.searchParams.get("category");
+            let savedCategory = null;
+
+            try {
+                savedCategory = localStorage.getItem("personalDailyCategory:cn");
+            } catch (error) {}
+
+            const initialCategory = values.has(requested)
+                ? requested
+                : values.has(savedCategory)
+                    ? savedCategory
+                    : selector.dataset.defaultCategory;
+
+            function applyCategory(value, updateHistory = false, shouldScroll = false) {
+                const selectedOption = Array.from(selector.options).find(
+                    option => option.value === value
+                );
+                const showAll = value === "__all__";
+
+                sections.forEach(section => {
+                    section.hidden = !showAll && section.dataset.category !== value;
+                });
+
+                selector.value = value;
+                activeName.textContent = showAll ? "全部内容" : value;
+                activeCount.textContent = (selectedOption?.dataset.count || "0") + " 条";
+                filterPanel.style.setProperty(
+                    "--active-color",
+                    selectedOption?.dataset.color || "#6366f1"
+                );
+
+                try {
+                    localStorage.setItem("personalDailyCategory:cn", value);
+                } catch (error) {}
+
+                if (updateHistory) {
+                    if (value === selector.dataset.defaultCategory) {
+                        url.searchParams.delete("category");
+                    } else {
+                        url.searchParams.set("category", value);
+                    }
+                    history.replaceState(null, "", url);
+                }
+
+                if (shouldScroll) {
+                    const top = filterPanel.getBoundingClientRect().top + window.scrollY - 10;
+                    window.scrollTo({ top, behavior: "smooth" });
+                }
+            }
+
+            selector.addEventListener("change", () => {
+                applyCategory(selector.value, true, true);
+            });
+
+            function isDarkTheme() {
+                if (root.dataset.theme) return root.dataset.theme === "dark";
+                return window.matchMedia("(prefers-color-scheme: dark)").matches;
+            }
+
+            function refreshThemeIcon() {
+                const dark = isDarkTheme();
+                themeIcon.textContent = dark ? "☀" : "☾";
+                themeToggle.title = dark ? "切换到浅色主题" : "切换到深色主题";
+                themeToggle.setAttribute("aria-label", themeToggle.title);
+            }
+
+            themeToggle.addEventListener("click", () => {
+                const nextTheme = isDarkTheme() ? "light" : "dark";
+                root.dataset.theme = nextTheme;
+                try {
+                    localStorage.setItem("personalDailyTheme", nextTheme);
+                } catch (error) {}
+                refreshThemeIcon();
+            });
+
+            applyCategory(initialCategory);
+            refreshThemeIcon();
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const switchTarget = "../view/2/index.html";
+            const switchMark = document.querySelector(".brand-mark");
+            let taps = [];
+
+            function switchEdition() {
+                window.location.assign(switchTarget);
+            }
+
+            if (switchMark) {
+                switchMark.addEventListener("click", event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    const now = Date.now();
+                    taps = taps.filter(value => now - value <= 4000);
+                    taps.push(now);
+
+                    if (taps.length >= 7) {
+                        taps = [];
+                        switchEdition();
+                    }
+                });
+            }
+
+            document.addEventListener("keydown", event => {
+                if (
+                    event.altKey
+                    && event.shiftKey
+                    && event.key.toLowerCase() === "g"
+                ) {
+                    event.preventDefault();
+                    switchEdition();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
